@@ -37,11 +37,11 @@ export function Slider({
       className={cn('relative flex w-full touch-none items-center py-2 select-none', className)}
     >
       <BaseSlider.Control className="flex w-full items-center">
-        <BaseSlider.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-muted">
-          <BaseSlider.Indicator className="h-full bg-primary" />
+        <BaseSlider.Track className="relative h-1.5 w-full grow rounded-full bg-muted">
+          <BaseSlider.Indicator className="h-full rounded-full bg-primary" />
           <BaseSlider.Thumb
             getAriaLabel={() => ariaLabel}
-            className="block size-4 rounded-full border border-primary bg-background shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="block size-4 rounded-full border-2 border-primary bg-background shadow-sm transition-shadow focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           />
         </BaseSlider.Track>
       </BaseSlider.Control>

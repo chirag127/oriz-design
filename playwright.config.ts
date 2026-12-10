@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// PORT lets parallel local runs avoid clashes; scripts/serve-out.ts reads the same variable.
+const port = Number(process.env.PORT ?? 4323);
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
@@ -8,7 +11,7 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   timeout: 45_000,
   use: {
-    baseURL: 'http://127.0.0.1:4323',
+    baseURL: `http://127.0.0.1:${port}`,
     trace: 'on-first-retry',
     acceptDownloads: true,
   },
@@ -20,8 +23,9 @@ export default defineConfig({
   ],
   webServer: {
     command: 'node scripts/serve-out.ts',
-    url: 'http://127.0.0.1:4323/design/',
-    reuseExistingServer: !process.env.CI,
+    url: `http://127.0.0.1:${port}/design/`,
+    env: { PORT: String(port) },
+    reuseExistingServer: false,
     timeout: 60_000,
   },
 });
