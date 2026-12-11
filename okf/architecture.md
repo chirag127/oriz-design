@@ -30,7 +30,7 @@ generated:
   `color/vision.ts` (Machado 2009 simulation), `color/kmeans.ts` (k-means++ in OKLab), `color/words.ts`
   (palette from words without AI), `css-tools.ts`, `fonts.ts`, `favicon.ts` (ICO writer).
 - Shell from `@chirag127/layout` via `components/shell/SiteShell.tsx` (server, builds the nav) and
-  `DesignShell.tsx` (client: next/link, AdsProvider, ConsentBanner). Nothing is sticky. Layout 0.2.0: the
+  `DesignShell.tsx` (client: next/link, AdsProvider, ConsentBanner). Nothing is sticky. Layout 0.2.1: the
   desktop sidebar collapses to a 56 px rail and peeks a 256 px overlay on hover or keyboard focus; the header
   gear links to `https://oriz.in/settings/`.
 - `components/shell/Breadcrumbs.tsx` is a client wrapper, because server pages cannot pass `next/link` to the
