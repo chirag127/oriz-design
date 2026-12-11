@@ -124,6 +124,17 @@
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
 
+/* Same reduced-motion rule as @chirag127/layout theme.css (this app keeps its own tokens instead of importing it). */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="site-sidebar"],
+  [data-slot="site-sidebar"] *,
+  [data-slot="tooltip-content"],
+  [data-slot="tooltip-content"] * {
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+  }
+}
+
 /* react-colorful fits its container cleanly. */
 .oriz-color-picker .react-colorful {
   width: 100%;

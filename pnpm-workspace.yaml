@@ -6,7 +6,7 @@ allowBuilds:
   "@parcel/watcher": true
   unrs-resolver: true
 overrides:
-  "@chirag127/oz-ai": "file:./vendor/chirag127-oz-ai-2.0.0.tgz"
+  "@chirag127/oz-ai": "file:./vendor/chirag127-oz-ai-3.0.0.tgz"
 minimumReleaseAgeExclude:
   - "@cloudflare/workerd-darwin-64@1.20261208.1"
   - "@cloudflare/workerd-darwin-arm64@1.20261208.1"

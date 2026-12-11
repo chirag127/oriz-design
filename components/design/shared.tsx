@@ -1,13 +1,13 @@
 'use client';
 
 import { CheckIcon, CopyIcon, UploadIcon } from 'lucide-react';
-import { type ReactNode, useCallback, useId, useState } from 'react';
-import { useDropzone } from 'react-dropzone';
+import { type ReactNode, useCallback, useEffect, useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { normalizeHex, readableText } from '@/lib/color/core';
 import { cn } from '@/lib/utils';
+import { DEFAULT_DROP_HINT, DROP_ZONE_CLASS, type ImageDropProps } from './image-drop-zone-shared';
 
 export function CopyButton({
   text,
@@ -154,37 +154,44 @@ export function CodeBlock({ label, code }: { readonly label: string; readonly co
   );
 }
 
-export function ImageDrop({
-  onImage,
-  hint = 'PNG, JPEG, WebP or GIF. Processed in your browser; never uploaded.',
-}: {
-  readonly onImage: (file: File) => void;
-  readonly hint?: string;
-}) {
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    accept: { 'image/*': ['.png', '.jpg', '.jpeg', '.webp', '.gif'] },
-    maxFiles: 1,
-    onDrop: (files) => {
-      const file = files[0];
-      if (file) onImage(file);
-    },
-  });
+type DropZoneComponent = (props: ImageDropProps) => ReactNode;
+
+/**
+ * Image file picker. Until the react-dropzone chunk loads (right after hydration), a native file input with the
+ * same look works, so the picker is usable at once and react-dropzone stays out of the first-load JS.
+ */
+export function ImageDrop({ onImage, hint = DEFAULT_DROP_HINT }: ImageDropProps) {
+  const [Zone, setZone] = useState<DropZoneComponent | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    void import('./image-drop-zone').then((mod) => {
+      if (live) setZone(() => mod.ImageDropZone);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  if (Zone) return <Zone onImage={onImage} hint={hint} />;
 
   return (
-    <div
-      {...getRootProps()}
-      className={cn(
-        'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-muted/30 px-6 py-8 text-center transition-colors hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
-        isDragActive && 'border-primary bg-muted/70',
-      )}
-    >
-      <input {...getInputProps()} data-testid="image-drop-input" aria-label="Choose an image file" />
+    <label className={cn(DROP_ZONE_CLASS, 'has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50')}>
+      <input
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/gif"
+        className="sr-only"
+        data-testid="image-drop-input"
+        aria-label="Choose an image file"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) onImage(file);
+        }}
+      />
       <UploadIcon className="size-6 text-muted-foreground" aria-hidden="true" />
-      <p className="text-sm font-medium">
-        {isDragActive ? 'Drop the image here' : 'Drop an image here, or press to choose a file'}
-      </p>
-      <p className="text-xs text-muted-foreground">{hint}</p>
-    </div>
+      <span className="text-sm font-medium">Drop an image here, or press to choose a file</span>
+      <span className="text-xs text-muted-foreground">{hint}</span>
+    </label>
   );
 }
 

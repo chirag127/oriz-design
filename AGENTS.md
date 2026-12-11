@@ -34,7 +34,7 @@ Run `pnpm build` before `pnpm check:budget` and `pnpm test:e2e`.
 
 ## Rules
 
-- Every page stays at or under 220 KB of gzipped first-load JS. Pages sit at about 205 to 218 KB: add heavy
+- Every page stays at or under 220 KB of gzipped first-load JS. Pages sit at about 201 to 216 KB: add heavy
   code only with dynamic `import()`.
 - Tool copy (intro, steps, FAQs) lives in `lib/tools.ts`. Sidebar, home page, sitemap and e2e routes read it.
 - Pure logic lives in `lib/` and has unit tests. Components in `components/design/tools/` only render.

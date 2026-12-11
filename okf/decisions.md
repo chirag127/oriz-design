@@ -23,4 +23,10 @@ generated:
 - Libraries: culori (color math), react-colorful, react-dropzone, fflate (lazy), Base UI slider and button.
 - Biome: `noArrayIndexKey` is off in `components/design/tools/` because swatch lists may repeat colors.
 - Ads: kit `AdSlot` below tools; off on the brand kit page (AI output area).
-- JS budget: pages are 205 to 218 KB gzip against the 220 KB cap. Mostly Next.js, React and the kit shell.
+- JS budget: pages are 201 to 216 KB gzip against the 220 KB cap (kit 0.2.0 shell, 2026-12-11). Mostly
+  Next.js, React and the kit shell. react-dropzone (about 23 KB gzip) loads in its own chunk after hydration
+  (`components/design/image-drop-zone.tsx`); a native file input works until then.
+- AI (oz-ai 3.0.0, ai-settings 0.2.0): one AI feature, `design-brand-palette` (brand kit hex ideas). A brand
+  brief is not personal data, so it has no privacy floor; `privacyFor(settings, id)` applies the user's
+  per-feature choice and the default chain (gpt4free, Pollinations, GrexLabs, on-device, own keys) answers.
+  This app renders no settings panel: the header gear links to `https://oriz.in/settings/`.

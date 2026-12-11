@@ -1,6 +1,12 @@
 'use client';
 
-import { AiAssist, createAiSettingsStore, createSettingsClient } from '@chirag127/ai-settings';
+import {
+  AiAssist,
+  createAiSettingsStore,
+  createSettingsClient,
+  privacyFor,
+  useAiSettings,
+} from '@chirag127/ai-settings';
 import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oz-ai';
 import { useEffect, useMemo, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
@@ -16,6 +22,15 @@ import { FONT_PAIRS, type FontPair } from '@/lib/fonts';
 import { CodeBlock } from '../shared';
 
 const ROLES = ['Primary', 'Secondary', 'Accent', 'Surface', 'Ink'] as const;
+
+/**
+ * The only AI feature in this app. A brand brief is not personal data, so there is no privacy floor: the user's
+ * per-feature choice on oriz.in/settings/ decides, and the default chain (gpt4free first) answers.
+ */
+export const BRAND_PALETTE_FEATURE = {
+  id: 'design-brand-palette',
+  label: 'Brand kit palette ideas',
+} as const;
 
 const EXAMPLES = [
   'calm ocean finance app for students',
@@ -49,6 +64,8 @@ export function BrandKitTool() {
   const store = useMemo(() => createAiSettingsStore(), []);
   const client = useMemo(() => createSettingsClient(store), [store]);
   useEffect(() => () => client.dispose(), [client]);
+  const aiSettings = useAiSettings(store);
+  const aiPrivacy = privacyFor(aiSettings, BRAND_PALETTE_FEATURE.id);
 
   const fontPair: FontPair = FONT_PAIRS.find((p) => p.id === fontId) ?? (FONT_PAIRS[0] as FontPair);
 
@@ -158,6 +175,7 @@ export function BrandKitTool() {
               instruction="Suggest a cohesive 5-color brand palette for this brief: Primary, Secondary, Accent, Light Surface, Dark Ink. Reply only with 5 lowercase #rrggbb hex codes separated by commas."
               value={brief}
               onFill={handleAiFill}
+              privacy={aiPrivacy}
             />
           </div>
 
